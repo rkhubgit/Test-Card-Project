@@ -1,0 +1,134 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Expandable Cards</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      background: #fafafa;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      min-height: 100vh;
+    }
+
+    .card-container {
+      display: flex;
+      flex-direction: column;
+      gap: 15px;
+    }
+
+    .card {
+      width: 220px;
+      background: #fff;
+      border: 2px solid #ddd;
+      border-radius: 10px;
+      padding: 15px;
+      cursor: pointer;
+      transition: all 0.3s ease;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .card.active {
+      border-color: #ff4081;
+      box-shadow: 0 8px 20px rgba(0,0,0,0.15);
+    }
+
+    .card-header {
+      font-weight: bold;
+      font-size: 18px;
+      margin-bottom: 10px;
+    }
+
+    .price {
+      font-size: 20px;
+      margin-bottom: 10px;
+    }
+
+    .expand-content {
+      max-height: 0;
+      overflow: hidden;
+      transition: max-height 0.4s ease;
+    }
+
+    .card.active .expand-content {
+      max-height: 200px; /* expand space */
+    }
+
+    .option {
+      margin-bottom: 8px;
+    }
+
+    .btn {
+      background: #ff4081;
+      color: white;
+      padding: 8px;
+      border: none;
+      border-radius: 5px;
+      width: 100%;
+      margin-top: 10px;
+      cursor: pointer;
+    }
+  </style>
+</head>
+<body>
+
+  <div class="card-container">
+    <!-- Card 1 -->
+    <div class="card">
+      <div class="card-header">1 Unit <span style="color:#ff4081">10% Off</span></div>
+      <div class="price">$10.00 USD</div>
+      <div class="expand-content">
+        <p>Standard Price</p>
+        <button class="btn">Add to Cart</button>
+      </div>
+    </div>
+
+    <!-- Card 2 -->
+    <div class="card">
+      <div class="card-header">2 Units <span style="color:#ff4081">20% Off</span></div>
+      <div class="price">$18.00 USD</div>
+      <div class="expand-content">
+        <div class="option">Size: 
+          <select>
+            <option>S</option>
+            <option>M</option>
+            <option>L</option>
+          </select>
+        </div>
+        <div class="option">Colour: 
+          <select>
+            <option>Black</option>
+            <option>White</option>
+          </select>
+        </div>
+        <button class="btn">Add to Cart</button>
+      </div>
+    </div>
+
+    <!-- Card 3 -->
+    <div class="card">
+      <div class="card-header">3 Units <span style="color:#ff4081">30% Off</span></div>
+      <div class="price">$24.00 USD</div>
+      <div class="expand-content">
+        <p>Free Delivery Included</p>
+        <button class="btn">Add to Cart</button>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    const cards = document.querySelectorAll('.card');
+    cards.forEach(card => {
+      card.addEventListener('click', () => {
+        cards.forEach(c => c.classList.remove('active')); // close others
+        card.classList.add('active'); // expand clicked one
+      });
+    });
+  </script>
+
+</body>
+</html>
